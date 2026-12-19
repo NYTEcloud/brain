@@ -1,0 +1,78 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "worker/src/index.ts",
+    "worker/src/worker.ts",
+    "src/index.ts",
+    "src/worker.ts",
+    "**/wrangler.jsonc",
+    "**/wrangler.toml",
+    "suite/src/**/*.ts",
+    "backup-sink/src/**/*.ts",
+    "sms-worker/src/**/*.ts",
+    "workers/*/src/**/*.ts",
+    "scripts/**/*.{mjs,js,cjs,ts,sh}",
+    ".nyte/**/*.{mjs,js,sh}",
+    "test/**/*.{ts,tsx,mts,js,mjs}",
+    "**/*.test.{ts,tsx,mts,js,mjs}",
+    "**/*.spec.{ts,tsx}",
+    "e2e/**/*.{ts,mjs,js,py}",
+    "vitest.config.{ts,mts,js,mjs}",
+    "vite.config.{ts,js,mjs}",
+    "client/**/*.{ts,tsx,js}",
+    "src/**/*.worker.ts"
+  ],
+  "project": [
+    "worker/src/**/*.{ts,tsx,js,mjs}",
+    "src/**/*.{ts,tsx,js,mjs}",
+    "client/**/*.{ts,tsx,js,mjs}",
+    "suite/src/**/*.ts",
+    "backup-sink/src/**/*.ts",
+    "sms-worker/src/**/*.ts",
+    "workers/*/src/**/*.ts",
+    "scripts/**/*.{mjs,js,cjs,ts}",
+    "test/**/*.{ts,tsx,mts,js,mjs}",
+    "!**/vendor/**",
+    "!**/node_modules/**",
+    "!**/mobile/**",
+    "!**/public/**",
+    "!**/*.d.ts",
+    "!**/licenses/**"
+  ],
+  "ignore": [
+    "**/vendor/**",
+    "**/public/assets/**",
+    "**/*.generated.ts",
+    "worker-configuration.d.ts"
+  ],
+  "ignoreDependencies": [
+    "@cloudflare/workers-types",
+    "@cloudflare/vitest-plugin",
+    "wrangler",
+    "typescript",
+    "vitest",
+    "@types/node",
+    "tsx",
+    "esbuild"
+  ],
+  "ignoreBinaries": [
+    "wrangler",
+    "tsc",
+    "vitest",
+    "tsx",
+    "esbuild"
+  ],
+  "rules": {
+    "files": "warn",
+    "dependencies": "warn",
+    "devDependencies": "warn",
+    "unlisted": "warn",
+    "exports": "warn",
+    "types": "warn",
+    "duplicates": "warn",
+    "enumMembers": "off",
+    "nsExports": "off",
+    "nsTypes": "off",
+    "classMembers": "off"
+  }
+}

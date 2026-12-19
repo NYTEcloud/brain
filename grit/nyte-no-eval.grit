@@ -1,0 +1,1 @@
+`eval($x)` as $c where { register_diagnostic(span = $c, message = "No eval on dynamic input (NYTE security rule).", severity = "error") }

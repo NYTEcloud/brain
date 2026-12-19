@@ -1,0 +1,76 @@
+# NYTE semgrep rules (Kyle t4431u, Nov 24 2026), from the issues Claude review kept finding.
+# ERROR blocks the PR (new findings only, via --baseline-commit). WARNING is printed but does not block.
+rules:
+  - id: nyte-raw-db-bypasses-tenant-scope
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: 'readRawDb() skips the company_id scoping. Use the scoped env.DB (or the shared tenant db wrapper). If raw access is truly needed, scope every query by hand and add `// nosemgrep: nyte-raw-db-bypasses-tenant-scope` with the reason.'
+    pattern: readRawDb(...)
+    paths:
+      exclude: ["**/tenant/db.ts", "**/test/**", "**/*.test.ts"]
+  - id: nyte-secret-in-log
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: 'Never log env values that look like secrets.'
+    patterns:
+      - pattern-either:
+          - pattern: console.$M(..., <... $ENV.$K ...>, ...)
+          - pattern: log.$M(..., <... $ENV.$K ...>, ...)
+      - metavariable-regex:
+          metavariable: $ENV
+          regex: ^(env|this\.env|ctx\.env|c\.env)$
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i).*(token|secret|key|password|auth).*
+  - id: nyte-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: 'No eval or new Function on dynamic input.'
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function(...)
+  - id: nyte-count-then-insert
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: 'Count-then-insert is a race (two requests can both pass). Use a unique index, a conditional write, or the shared @nyte/rate-limit helper.'
+    patterns:
+      - pattern: |
+          $C = <... $DB.prepare($Q1) ...>;
+          ...
+          <... $DB.prepare($Q2) ...>;
+      - metavariable-regex:
+          metavariable: $Q1
+          regex: (?is).*select\s+count.*
+      - metavariable-regex:
+          metavariable: $Q2
+          regex: (?is)^.\s*insert.*
+  - id: nyte-like-unescaped
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: 'User text in LIKE needs % and _ escaped (ESCAPE ''\''), or `@sam` also matches `@samuel`.'
+    pattern-regex: '`%\$\{(?![^}]*(escapeLike|likeEscape))[^}]+\}%`'
+  - id: nyte-empty-catch
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: 'Empty catch hides failures. Log a count or return the route''s JSON error (checklist rule 5).'
+    pattern: |
+      try { ... } catch ($E) {}
+  - id: nyte-inner-html-dynamic
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: 'innerHTML with a dynamic value; escape it or use textContent.'
+    patterns:
+      - pattern: $EL.innerHTML = $X
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: $EL.innerHTML = `...`
+  - id: nyte-org-id-from-request
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: 'The company/org id must come from the session, never from the request (checklist rule 1). Public links that look up an org by slug must fail closed.'
+    patterns:
+      - pattern-either:
+          - pattern: $U.searchParams.get("$K")
+          - pattern: $R.headers.get("$K")
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^(x-)?(org|org_id|orgid|org-id|company|company_id|companyid|company-id|tenant|tenant_id)$

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": false
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/vendor",
+      "!**/licenses",
+      "!**/dist",
+      "!**/build",
+      "!**/.wrangler",
+      "!**/coverage",
+      "!**/public/assets",
+      "!**/*.min.js",
+      "!**/*.generated.ts",
+      "!**/worker-configuration.d.ts",
+      "!**/.nyte",
+      "!**/package-lock.json",
+      "!**/ios",
+      "!**/android",
+      "!**/.expo",
+      "!**/*.grit",
+      "!**/public/**",
+      "!**/mobile/**",
+      "!**/*.html",
+      "!**/assets/nyte-marketing/**"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "correctness": {
+        "noUnusedVariables": "warn",
+        "noUnusedImports": "warn",
+        "noUnusedFunctionParameters": "off",
+        "noUnusedPrivateClassMembers": "warn",
+        "useExhaustiveDependencies": "off",
+        "useHookAtTopLevel": "warn",
+        "noInnerDeclarations": "warn",
+        "noUnsafeOptionalChaining": "warn",
+        "noUnreachable": "warn",
+        "noConstantCondition": "warn",
+        "noComponentHookFactories": "warn",
+        "noEmptyCharacterClassInRegex": "warn",
+        "noPrecisionLoss": "warn",
+        "noDuplicateAttributes": "warn"
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noAssignInExpressions": "off",
+        "noEmptyBlockStatements": "off",
+        "noImplicitAnyLet": "off",
+        "noConfusingVoidType": "off",
+        "noConsole": "off",
+        "noDoubleEquals": "off",
+        "noDebugger": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateElseIf": "error",
+        "noFallthroughSwitchClause": "warn",
+        "noGlobalIsNan": "warn",
+        "noSelfCompare": "error",
+        "noShadowRestrictedNames": "warn",
+        "useAwait": "off",
+        "noControlCharactersInRegex": "warn",
+        "useIterableCallbackReturn": "warn",
+        "noArrayIndexKey": "off",
+        "noFocusedTests": "warn",
+        "noDuplicateProperties": "warn",
+        "noDuplicateCustomProperties": "warn",
+        "noShorthandPropertyOverrides": "warn",
+        "noThenProperty": "warn",
+        "noMisleadingCharacterClass": "warn",
+        "noExportsInTest": "warn",
+        "noDuplicateTestHooks": "warn",
+        "noNonNullAssertedOptionalChain": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "useConst": "warn",
+        "useTemplate": "off",
+        "noParameterAssign": "off",
+        "useNodejsImportProtocol": "off",
+        "useImportType": "off",
+        "useExportType": "off"
+      },
+      "complexity": {
+        "noUselessCatch": "warn",
+        "noUselessConstructor": "warn",
+        "noUselessFragments": "off",
+        "noBannedTypes": "off",
+        "noStaticOnlyClass": "off",
+        "useLiteralKeys": "off",
+        "useOptionalChain": "off"
+      },
+      "security": {
+        "noGlobalEval": "error"
+      },
+      "performance": {
+        "noAccumulatingSpread": "off",
+        "noDelete": "off"
+      },
+      "a11y": "off",
+      "preset": "recommended"
+    }
+  },
+  "javascript": {
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    }
+  },
+  "plugins": [
+    "./grit/nyte-no-eval.grit",
+    "./grit/nyte-no-new-function.grit",
+    "./grit/nyte-no-read-raw-db.grit"
+  ],
+  "overrides": [
+    {
+      "includes": [
+        "**/test/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/scripts/**",
+        "**/e2e/**"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/test/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/scripts/**",
+        "**/e2e/**",
+        "**/tenant/db.ts"
+      ],
+      "plugins": []
+    }
+  ]
+}

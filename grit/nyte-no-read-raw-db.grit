@@ -1,0 +1,1 @@
+`readRawDb($args)` as $c where { register_diagnostic(span = $c, message = "readRawDb() skips company_id scoping. Use the scoped env.DB or the shared tenant db wrapper.", severity = "error") }
